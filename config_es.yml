@@ -1,163 +1,224 @@
-#
-#  ██╗░░░██╗██╗░░░░░████████╗██████╗░░█████╗░░██████╗████████╗░█████╗░███████╗███████╗
-#   ██║░░░██║██║░░░░░╚══██╔══╝██╔══██╗██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔════╝██╔════╝
-#   ██║░░░██║██║░░░░░░░░██║░░░██████╔╝███████║╚█████╗░░░░██║░░░███████║█████╗░░█████╗░░
-#   ██║░░░██║██║░░░░░░░░██║░░░██╔══██╗██╔══██║░╚═══██╗░░░██║░░░██╔══██║██╔══╝░░██╔══╝░░
-#   ╚██████╔╝███████╗░░░██║░░░██║░░██║██║░░██║██████╔╝░░░██║░░░██║░░██║██║░░░░░██║░░░░░
-#   ░╚═════╝░╚══════╝░░░╚═╝░░░╚═╝░░╚═╝╚═╝░░╚═╝╚═════╝░░░░╚═╝░░░╚═╝░░╚═╝╚═╝░░░░░╚═╝░░░░░
-#
-#Plugin created by LostString
-#UltraStaff: Version 1.6-SNAPSHOT
-config:
-  staffchat_format: "&7[&bStaffChat&7] &a%player_name% &7>> &9%message%"
-  staffchat_format_discord: "&7[&bStaffChat&7] &0(&3Discord&0) &a%player_name% &7>> &9%message%"
-  execute_command_on_disconect_frozen: true
-  frozen_disconnect_command: "ban %player% Refuse SS"
-  alerts:
-    disabled_worlds:
-      - "mines"
-      - "spawn"
-    # List of blocks that will alert the staff. You can get the blocks from: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html
-    blocks:
-      - "DIAMOND_ORE"
-      - "GOLD_ORE"
-      - "IRON_ORE"
-      - "EMERALD_ORE"
-  # if is enabled, players in vanish can't break/place/drop/pickup blocks
-  vanish_restrictions: true
-  report_system: true
-  staffmode:
-    # if is enabled, players in staffmode can't break/place/drop/pickup blocks
-    restrictions: true
-    items:
-      invsee:
-        enabled: true
-        item: "CHEST"
-        data: 0
-        name: "&bInvsee"
-        slot: 0
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##        Desarrollado por LostStr1ng        ##
+##                                           ##
+###############################################
+
+# --------------------- General ---------------------
+updateMessage: true
+useMiniMessage: false # No funciona en Spigot
+configVersion: 2.0 # no cambies esto
+
+# --------------------- Modo Staff ---------------------
+staffmode:
+  # Si está activado, los jugadores en modostaff no pueden romper/colocar/soltar/recoger bloques
+  restrictions: true
+  items:
+    navigator:
+      enabled: true
+      slot: 0
+      id: COMPASS
+      name: "&9&lNAVEGADOR"
+      lore:
+        - '&8(🔔) Modo Staff'
+        - '&7'
+        - '&7 Te lanza hacia la ubicación'
+        - '&7 a la que estás mirando.'
+        - '&7'
+    randomTP:
+      enabled: true
+      slot: 1
+      id: ENDER_EYE
+      name: "&6&lTP ALEATORIO"
+      lore:
+        - '&8(🔔) Modo Staff'
+        - '&7'
+        - '&7 Te teletransporta a un jugador aleatorio.'
+        - '&7'
+    vanish:
+      enabled: true
+      slot: 2
+      item-enabled:
+        id: GREEN_DYE
+        name: "&a&lVANISH"
         lore:
-          - "&bMuestra el inventario de un jugador"
-      freeze:
-        enabled: true
-        item: "ICE"
-        data: 0
-        name: "&bFreeze"
-        slot: 1
+          - '&8(🔔) Modo Staff'
+          - '&7'
+          - '&7 Desactiva tu vanish'
+          - '&7'
+      item-disabled:
+        id: RED_DYE
+        name: "&c&lVANISH"
         lore:
-          - "&aCongela a un jugador"
-      # Require world edit
-      world_edit:
-        enabled: true
-        item: "WOODEN_AXE"
-        data: 0
-        name: "&cWorld edit"
-        slot: 2
-        lore:
-          - "&cHacha de world edit"
-      # Require world edit
-      navigator:
-        enabled: true
-        item: "COMPASS"
-        data: 0
-        name: "&bNavegador"
-        slot: 3
-        lore:
-          - ""
-      randomtp:
-        enabled: true
-        item: "ENDER_PEARL"
-        data: 0
-        name: "&9Random TP"
-        slot: 5
-        lore:
-          - "&cTe teletransporta a un jugador random"
-      fly:
-        enabled: true
-        item: "FEATHER"
-        data: 0
-        name: "&3Fly"
-        slot: 6
-        lore:
-          - "&aActiva &bo &cDesactiva &bel fly"
-      vanish:
-        enabled: true
-        item: "GREEN_DYE"
-        data: 0
-        name: "&5Vanish"
-        slot: 7
-        lore:
-          - "&aActiva &bo &cDesactiva &bel vanish"
-  discord:
-    enabled: false
-    token: "YourBotToken"
-    status: "ONLINE"
-    activity:
-      name: "Minecraft"
-      ## types: DEFAULT, WATCHING, COMPETING, LISTENING
-      type: "DEFAULT"
-    staffchat: "CHANNEL ID"
-    staffchat_discord_format: "**STAFF** %player% >> %message%"
-    logs_channel: "CHANNEL ID"
-    reports_channel: "CHANNEL ID"
-    send_logs:
-      commands: true
-      join: true
-      leave: true
-      report: true
-    Report:
-      title: "New Report"
-      description: ""
-      color: "#FFFFF"
-      footer:
-        text: "Powered by: UltraStaff"
-        icon_url: "https://images-ext-2.discordapp.net/external/iSa8LgfhP5WXg3eMNgPpT3Dfy0zGuGsuC0wBYeh0cQM/https/cdn.discordapp.com/avatars/1087081180312109107/a499774dcbd4c15d7a735da8da505cce.png"
-      fields:
-        - name: "Player:"
-          value: "%player%"
-          inline: false
-        - name: "Reported:"
-          value: "%reported%"
-          inline: false
-        - name: "Reason:"
-          value: "%reason%"
-          inline: false
-        - name: "Date:"
-          value: "%date%"
-          inline: false
-    Joinlog:
-      title: "Join log"
-      description: ""
-      color: "#FFFFF"
-      footer:
-        text: "Powered by: UltraStaff"
-        icon_url: "https://images-ext-2.discordapp.net/external/iSa8LgfhP5WXg3eMNgPpT3Dfy0zGuGsuC0wBYeh0cQM/https/cdn.discordapp.com/avatars/1087081180312109107/a499774dcbd4c15d7a735da8da505cce.png"
-      fields:
-        - name: "Log:"
-          value: "%player% has joined to the server"
-          inline: false
-    Leavelog:
-      title: "Leave log"
-      description: ""
-      color: "#FFFFF"
-      footer:
-        text: "Powered by: UltraStaff"
-        icon_url: "https://images-ext-2.discordapp.net/external/iSa8LgfhP5WXg3eMNgPpT3Dfy0zGuGsuC0wBYeh0cQM/https/cdn.discordapp.com/avatars/1087081180312109107/a499774dcbd4c15d7a735da8da505cce.png"
-      fields:
-        - name: "Log:"
-          value: "%player% has leaved to the server"
-          inline: false
-    Commandlog:
-      title: "Command log"
-      description: ""
-      color: "#FFFFF"
-      footer:
-        text: "Powered by: UltraStaff"
-        icon_url: "https://images-ext-2.discordapp.net/external/iSa8LgfhP5WXg3eMNgPpT3Dfy0zGuGsuC0wBYeh0cQM/https/cdn.discordapp.com/avatars/1087081180312109107/a499774dcbd4c15d7a735da8da505cce.png"
-      fields:
-        - name: "Log:"
-          value: "%player% has used a command"
-          inline: false
-        - name: "Command:"
-          value: "%command%"
-          inline: false
+          - '&8(🔔) Modo Staff'
+          - '&7'
+          - '&7 Activa tu vanish'
+          - '&7'
+    fly:
+      enabled: true
+      slot: 3
+      id: FEATHER
+      name: "&2&lFLY"
+      lore:
+        - '&8(🔔) Modo Staff'
+        - '&7'
+        - '&7 Activa o desactiva tu modo de vuelo'
+        - '&7'
+    minerTP:
+      enabled: true
+      slot: 5
+      id: GOLDEN_PICKAXE
+      name: "&d&lTP MINERO"
+      lore:
+        - '&8(🔔) Modo Staff'
+        - '&7'
+        - '&7 Abre un menú con los jugadores que están minando'
+        - '&7'
+    freeze:
+      enabled: true
+      slot: 6
+      id: ICE
+      name: "&b&lCONGELAR"
+      lore:
+        - '&8(🔔) Modo Staff'
+        - '&7'
+        - '&7 Congela o descongela al jugador seleccionado.'
+        - '&7'
+    invsee:
+      enabled: true
+      slot: 7
+      id: CHEST
+      name: "&e&lVER INV"
+      lore:
+        - '&8(🔔) Modo Staff'
+        - '&7'
+        - '&7 Inspecciona el inventario del'
+        - '&7 jugador seleccionado.'
+        - '&7'
+    cps:
+      enabled: true
+      slot: 8
+      id: CLOCK
+      name: "&3&lMEDIDOR DE CPS"
+      lore:
+        - '&8(🔔) Modo Staff'
+        - '&7'
+        - '&7 Realiza una prueba de clics por segundo al'
+        - '&7 jugador seleccionado.'
+        - '&7'
+
+# --------------------- Módulos ---------------------
+
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##          Ajustes del módulo Fly           ##
+##                                           ##
+###############################################
+
+fly:
+  enable: true # pon 'false' para desactivar el comando de este plugin y que no interfiera con otros como EssentialsX
+
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##        Ajustes del módulo InvSee          ##
+##                                           ##
+###############################################
+
+invsee:
+  menuTitle: "&6&lINVENTARIO &fde %target%"
+
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##        Ajustes del módulo Freeze          ##
+##                                           ##
+###############################################
+
+freeze:
+  enable: true # pon 'false' para desactivar este módulo (comando y objeto del modo staff)
+  disconnect_commands: # Lista de comandos que se ejecutan cuando un jugador congelado se desconecta
+    - "ban %player% Se negó a la SS "
+  cooldown_message: 10 # el tiempo está en segundos
+  allowed_commands: # Lista de comandos permitidos cuando el jugador está congelado
+    - "/msg"
+    - "/r"
+
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##        Ajustes del módulo Alerts          ##
+##                                           ##
+###############################################
+
+alerts:
+  mode: whitelist # modos: whitelist o blacklist, sirve para gestionar las alertas por mundo
+  worlds: # Lista de mundos en whitelist o blacklist
+    - "world"
+    - "survival"
+    - "world_nether"
+  blocks: # Lista de bloques que generan alerta, tienes la lista de bloques disponibles en: https://hub.spigotmc.org/javadocs/bukkit/org/bukkit/Material.html
+    - "DIAMOND_ORE"
+    - "EMERALD_ORE"
+  minY: 13 # Capa mínima de Y para gestionar las alertas
+
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##       Ajustes del módulo StaffChat        ##
+##                                           ##
+###############################################
+
+staffchat:
+  format: "&8[&bStaffChat&8] &7%player% &8» &f%message%"
+  logConsole: true # ¿Registrar los mensajes de staffchat en la consola?
+
+
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##      Ajustes del módulo Navigator         ##
+##                                           ##
+###############################################
+
+navigator:
+  velocity: 4
+
+###############################################
+##                                           ##
+##                UltraStaff                 ##
+##       Ajustes del módulo MinerTP          ##
+##                                           ##
+###############################################
+
+minerTP:
+  layerY: 13
+  title: "&e&lTP MINERO"
+  item:
+    name: "&7Jugador: %target%"
+    lore:
+      - '&8(🔔) Información'
+      - '&7'
+      - '&7 Capa: &6%layer%'
+      - '&7 Mundo: &a%world%'
+      - '&7'
+      - '&7 ( Clic para teletransportarse )'
+  filler:
+    id: BLACK_STAINED_GLASS_PANE
+    name: "&7"
+    slots:
+      - 0-9
+      - 17-18
+      - 26-27
+      - 35-36
+      - 44-53
+  nextPage:
+    id: ARROW
+    name: "&7Página siguiente"
+    slot: 53
+  previousPage:
+    id: ARROW
+    name: "&7Página anterior"
+    slot: 45

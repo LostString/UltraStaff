@@ -1,77 +1,47 @@
-#
-#  ██╗░░░██╗██╗░░░░░████████╗██████╗░░█████╗░░██████╗████████╗░█████╗░███████╗███████╗
-#   ██║░░░██║██║░░░░░╚══██╔══╝██╔══██╗██╔══██╗██╔════╝╚══██╔══╝██╔══██╗██╔════╝██╔════╝
-#   ██║░░░██║██║░░░░░░░░██║░░░██████╔╝███████║╚█████╗░░░░██║░░░███████║█████╗░░█████╗░░
-#   ██║░░░██║██║░░░░░░░░██║░░░██╔══██╗██╔══██║░╚═══██╗░░░██║░░░██╔══██║██╔══╝░░██╔══╝░░
-#   ╚██████╔╝███████╗░░░██║░░░██║░░██║██║░░██║██████╔╝░░░██║░░░██║░░██║██║░░░░░██║░░░░░
-#   ░╚═════╝░╚══════╝░░░╚═╝░░░╚═╝░░╚═╝╚═╝░░╚═╝╚═════╝░░░░╚═╝░░░╚═╝░░╚═╝╚═╝░░░░░╚═╝░░░░░
-#
-#Plugin created by LostString
-#UltraStaff: Version 1.6-BETA
-messages:
-  # plugin prefix
-  prefix: "&c&lUltraStaff "
-  # success message
-  success: "&aSuccess"
-  # this message is sent when staffmode is enabled
-  staffchat_enabled: "&aStaffChat is enabled"
-  # this message is sent when staffmode is disabled
-  staffchat_disabled: "&cStaffChat is disabled"
-  # No permission message
-  no_perms: "&cYou don't have permission"
-  # this message is sent when vanish is enabled
-  vanish_actionbar: "&aYou are in &lVANISH"
-  vanish_enabled: "&aVanish mode enabled"
-  # this message is sent when vanish is disabled
-  vanish_disabled: "&cVanish mode disabled"
-  # this message is sent when fly mode is enabled
-  fly_enabled: "&aFly mode enabled"
-  # this message is sent when fly mode is disabled
-  fly_disabled: "&cFly mode disabled"
-  other_fly_enabled: "&aYour fly mode has been enabled by %player%"
-  other_fly_disabled: "&cYour fly mode has been disabled by %player%"
-  no_player: "&c%player% not found"
-  teleported: "&aYou have been teleported to %player%"
-  invsee: "&ainventory of &c%player% &awas opened"
-  chat_mute: "&aChat was muted by &c%player%"
-  chat_unmute: "&aChat was unmuted by &c%player%"
-  chat_muted: "&cChat are muted."
-  chat_clear: "&aChat was cleared by &c%player%"
-  staffmode_enabled: "&aStaffMode enabled"
-  staffmode_disabled: "&cStaffMode disabled"
-  froze: "&aYou have frozen %player%"
-  unfroze: "&aYou have unfrozen %player%"
-  frozenbystaff: "&cYou were frozen by %player%"
-  unfrozenbystaff: "&cYou were unfrozen by %player%"
-  alertfrozen:
-    - "&cYou are frozen, follow the instructions of the staff"
-  frozen_disconnect: "&c%player% &bdisconnected while frozen!"
-  randomtp: "&aYou have been teleported to &c%player%"
-  no_players_totp: "&cNo players to teleport"
-  reports_of_player: "&c%player% &bhas report &c%reported% &bwith the reason: &9%reason% &8(&5%date%&8)"
-  cant_self_report: "&cYou can't report you self"
-  success_report: "&bYou report has been send"
-  no_reports: "&cNo reports found"
-  report_discarted: "&cReport discarted"
-  alerts_enabled: "&bAlerts &a&nEnabled"
-  alerts_disabled: "&bAlerts &c&nDisabled"
-  alert: "&c&lALERT&7: &b%player% has broken &9%block% &8(&3%world% &aX:&2%x%&7,&aY:&2%y%&7,&aZ:&2%z%&8)"
-  help_message:
-    - "&bCommands: &9(&crequired&9) &9[&coptional&9]"
-    - "&a/staffmode: &bEnable or disable staffmode"
-    - "&a/v or /vanish: &bEnable or disable vanish mode"
-    - "&a/freeze (player): &bFreeze a player"
-    - "&a/fly [player]: &bEnable or disable fly mode"
-    - "&a/s (player): &bTeleport a player to your position"
-    - "&a/invsee (player): &bOpen inventory of player"
-    - "&a/staffchat [message]: &bEnable or disable staffchat"
-  report_registered:
-    - "&c&m--------------------------"
-    - ""
-    - "&5New report registered by &b%player%"
-    - "      &9Player: &a%player%"
-    - "      &9Reported: &a%reported%"
-    - "      &9Reason: &3%reason%"
-    - "      &9Date: &7%date%"
-    - ""
-    - "&c&m--------------------------"
+# Prefix
+prefix: "&#00D571&lSTAFF &8» "
+# General messages
+noPermissions: "&cYou don't have permission for this"
+playerNotFound: "&cPlayer %target% not found or is not online"
+selfError: "&cYou can't do this to yourself"
+usage: "&cUsage: &7/%command% %args% &8| &c<required> &a[optional]"
+reload: "&aPlugin reloaded"
+# Message wen player enable/disable staffmode
+staffModeOn: "&aStaffMode enabled"
+staffModeOff: "&cStaffMode disabled"
+# Message wen player enable/disable fly mode
+flyOn: "&aFly toggle to true"
+flyOff: "&cFly toggle to false"
+flyOnOther: "&aFly toggled to true to &e%target%"
+flyOffOther: "&cFly toggled to false to &e%target%"
+# Message wen player enable/disable vanish
+vanishOn: "&aVanish mode enabled, now no body can see you"
+vanishActionBar: "&7You are in &a&lVANISH"
+vanishOff: "&cVanish mode disabled, now everyone can see you"
+# Message wen player teleport to a random player
+randomTP: "&aTeleported randomly to: %target%"
+randomEmpty: "&cNo players to teleport"
+# Message wen invsee is open
+invSee: "&aInventory of %target% opened"
+# message wen player starts a CPS check
+cpsStart: "&aCPS check for &e%target%&a started..."
+cpsResult: "&aThe CPS check result for &e%target%&a is &9%cps%"
+# message wen player freezes
+freeze: "&aPlayer &e%target%&a was frozen"
+freezeTarget: "&cYou are frozen, please follow the staff instructions"
+unFreeze: "&aPlayer &e%target%&a was unfrozen"
+unFreezeTarget: "&aYou're unfrozen, thank you for your attention."
+# message wen navigate
+navigator: "&aYou was launched to you was seeing"
+## messages wen enable/disable StaffChat
+staffchatOn: "&aYour staffchat now is &nenabled"
+staffchatOff: "&cYour staffchat now is &ndisabled"
+## messages of chat management
+chatMute: "&cThe chat has been muted by &n%player%"
+chatUnMute: "&aThe chat has been unmuted by &n%player%"
+chatMuted: "&cThe chat is muted"
+chatCleared: "&7Chat has been cleared by &n%player%"
+## Messages of alert management
+alertMessage: "&7Player &a&n%player%&7 mined &b%block%&7 in world %world%."
+alertOn: "&aAlerts enabled"
+alertOff: "&cAlerts disabled"
